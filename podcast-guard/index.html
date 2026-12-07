@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Monday Podcast Guard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Archivo:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work
+   IDEA a departures board: Monday's slots, every one already gone, and the gate now shut
+   PICTURE the timetable itself, hours hanging in a wide left column, each post marked out without a podcast
+   COLOUR white, black, signal red #e4002b, one grey; night #0e0e0e
+   TYPE Archivo wide 800 display + Archivo text
+   LAYOUT laptop: title and verdict across the top, board left, facts right; phone: title, board, facts */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--grey:light-dark(#6b6b6b,#a3a3a3);--rule:light-dark(#111,#f2f2f2);--red:#e4002b;--soft:light-dark(#f3f3f3,#1b1b1b)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+header{border-top:10px solid var(--rule);padding-top:20px}
+h1{font-family:Archivo,system-ui,sans-serif;font-stretch:112%;font-weight:800;font-size:clamp(32px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px;max-width:18ch}
+.lede{font-size:18px;max-width:62ch;margin:0}
+.lede b{color:var(--red)}
+.grid{display:grid;gap:40px;margin-top:36px}
+@media(min-width:900px){.grid{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}}
+.board{border-top:3px solid var(--rule)}
+.hr{display:grid;grid-template-columns:5.2em minmax(0,1fr);border-bottom:1px solid color-mix(in srgb,var(--ink) 25%,transparent);padding-block:10px;align-items:start}
+.t{font-stretch:112%;font-weight:800;font-size:28px;line-height:1;white-space:nowrap}
+.posts{display:flex;flex-wrap:wrap;gap:6px 8px}
+.p{background:var(--soft);padding:4px 10px;font-weight:600;font-size:15px;white-space:nowrap}
+.p::after{content:" · gone";color:var(--red);font-weight:400}
+.cap{color:var(--grey);font-size:14px;margin-top:10px}
+.gate{background:var(--red);color:#fff;padding:22px 24px;margin-bottom:28px}
+.gate h2{font-stretch:112%;font-weight:800;font-size:26px;line-height:1.1;margin:0 0 8px}
+.gate p{margin:0}
+h3{font-size:18px;margin:26px 0 6px;border-top:3px solid var(--rule);padding-top:10px}
+ul{margin:0;padding-left:20px}
+li{margin-bottom:6px}
+.big{font-stretch:112%;font-weight:800;font-size:44px;line-height:1}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:16px;margin-top:8px}
+.figs div span{display:block;color:var(--grey);font-size:14px}
+footer{color:var(--grey);font-size:14px;border-top:1px solid color-mix(in srgb,var(--ink) 25%,transparent);margin-top:40px;padding-top:12px}
+</style>
+</head><body>
+
+<div class="band"><div class="wrap">
+<header>
+<h1>No Monday post books without a podcast</h1>
+<p class="lede">Since <b>12:55 PM Monday 12/07</b>, the Monday booking tool refuses every post that has no podcast audio, including practice runs. All 18 of today's Monday posts went out at their morning hours without audio, video or footer; the guard stops the next ones.</p>
+</header>
+
+<div class="grid">
+<section>
+<div class="board" id="board"></div>
+<p class="cap">Monday 12/07 slots, Eastern time, from the booking records on the Studio, read at 12:58 PM. The latest slot was noon, so no Monday post is still waiting to go out. Not booked: Jumping Spider, Paralives Gazette, Terrarium, Lichforge Nature, Core Keeper, GTA Explorer, Space Engineers; Fallout's page never appeared.</p>
+</section>
+
+<section>
+<div class="gate">
+<h2>Gate shut</h2>
+<p>The booking step now stops with "no podcast audio" before it writes any file or calls Substack. It opens again only in the same change that gives this road a real podcast step.</p>
+</div>
+
+<div class="figs">
+<div><b class="big">199</b><span>tests pass on the live tool</span></div>
+<div><b class="big">3</b><span>tests that failed on the old tool</span></div>
+<div><b class="big">2</b><span>failures when the block is removed on purpose</span></div>
+</div>
+
+<h3>What is proven</h3>
+<ul>
+<li>The old tool booked a post with no podcast; the same test is refused now.</li>
+<li>The live file on the Studio matches the tested change exactly.</li>
+<li>One step takes it back out, if ever needed.</li>
+</ul>
+
+<h3>What it does not do</h3>
+<ul>
+<li>It does not take down the 18 posts already out. That removal is the tower's build.</li>
+<li>It covers the Monday road only, not the other days' roads.</li>
+</ul>
+</section>
+</div>
+
+<footer>Written by the Sunday recompile lead chat, Monday 12/07 1:01 PM ET, from its own reads of the Studio that turn.</footer>
+</div></div>
+
+<script>
+{
+const slots=[["6 AM",["Stellaris","WoW Explorer","Cyberpunk","Claude's Corner"]],["7 AM",["Diablo","Vault Broadcast","Mac Automation Lab","Cities: Skylines"]],["8 AM",["AI Basecamp"]],["9 AM",["Civilization","AI Tamers","Elder Scrolls"]],["10 AM",["Surviving Mars","Witcher","WoW Forever"]],["11 AM",["Fable","Open-Weight LLM"]],["Noon",["Codex's Corner"]]];
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById("board").innerHTML=slots.map(([t,ps])=>`<div class="hr"><div class="t">${esc(t)}</div><div class="posts">${ps.map(p=>`<span class="p">${esc(p)}</span>`).join("")}</div></div>`).join("");
+}
+</script>
+</body></html>
